@@ -347,7 +347,7 @@ const CalendarPage: React.FC = (): React.ReactElement => {
                           title={session.name}
                         >
                           
-                          <Anchor component={Link} to={`/sessions/${session.id}`}
+                          <Anchor component={Link} to={`/sessions/${session.id}/edit`}
                             c="white"
                             fw={600}
                           >
