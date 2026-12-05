@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, HTTPException, Depends
 from sqlalchemy.orm import Session
 
 from app.core.deps import get_current_user
@@ -6,6 +6,7 @@ from app.db.session import get_db
 from app.models.user import User
 from app.schemas.ai import AIRequest, AIResponse
 from app.services.ai.base import AIProvider
+from app.services.ai.ollama import OllamaUnavailable
 from app.services.ai.context import get_user_context
 from app.services.ai.factory import get_ai_provider
 
@@ -36,4 +37,7 @@ async def create_insight(
     if payload.focus is not None:
         context["focus"] = payload.focus
 
-    return await provider.generate_insight(context)
+    try:
+        return await provider.generate_insight(context)
+    except (OllamaUnavailable) as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc

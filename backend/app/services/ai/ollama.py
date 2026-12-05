@@ -9,6 +9,10 @@ from app.services.ai.base import Insight
 from app.schemas.ai import AIResponse
 
 
+class OllamaUnavailable(RuntimeError):
+    pass
+
+
 logger = logging.getLogger(__name__)
 
 class OllamaProvider:
@@ -22,17 +26,24 @@ class OllamaProvider:
             "(list of strings). Do not include Markdown fences.\n"
             f"{json.dumps(context, ensure_ascii=False)}"
         )
-
-        async with httpx.AsyncClient(timeout=30.0) as client:
-            response = await client.post(
-                f"{settings.ollama_base_url.rstrip('/')}/api/generate",
-                json={
-                    "model": settings.ollama_model,
-                    "prompt": prompt,
-                    "stream": False,
-                    "format": AIResponse.model_json_schema(),
-                },
-            )
+        try:
+            async with httpx.AsyncClient(timeout=settings.ollama_timeout_seconds) as client:
+                response = await client.post(
+                    f"{settings.ollama_base_url.rstrip('/')}/api/generate",
+                    json={
+                        "model": settings.ollama_model,
+                        "prompt": prompt,
+                        "stream": False,
+                        "format": AIResponse.model_json_schema(),
+                    },
+                )
+        except httpx.TimeoutException as exc:
+            raise OllamaUnavailable("Ollama timed out.") from exc
+        except httpx.ConnectError as exc:
+            raise OllamaUnavailable("Could not connect to Ollama.") from exc
+        except httpx.TransportError as exc:
+            raise OllamaUnavailable("Ollama request failed or was interrupted.") from exc
+        
         response.raise_for_status()
 
         payload = response.json()

@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     ai_provider: str = "ollama"
     ollama_base_url: str = "http://localhost:11434"
     ollama_model: str
+    ollama_timeout_seconds: int = 30
 
     @property
     def cors_allowlist(self) -> list[str]:
