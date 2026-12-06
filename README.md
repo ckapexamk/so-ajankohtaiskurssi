@@ -25,6 +25,8 @@ Run the following commands from the repository root. ( ***Windows PowerShell*** 
 Copy-Item .env.example .env
 docker compose up --build
 ```
+
+For AI insights setup, see the [Ollama setup instructions](./docs/ollama.md).
   
 ### Database Setup
 #### 1. Alembic migration
