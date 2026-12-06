@@ -6,6 +6,7 @@ import { AppShell } from '@mantine/core';
 
 import CalendarPage from "./pages/CalendarPage";
 import DashboardPage from "./pages/DashboardPage";
+import InsightsPage from "./pages/InsightsPage";
 import LoginPage from "./pages/LoginPage";
 import PlansPage from "./pages/PlansPage";
 import PlansDetailPage from "./pages/PlansDetailPage";
@@ -29,6 +30,7 @@ const App : React.FC = () : React.ReactElement => {
 
         <Route element={<ProtectedRoute />}>
           <Route path="/" element={<DashboardPage />} />
+          <Route path="/insights" element={<InsightsPage />} />
           <Route path="/progress" element={<ProgressPage />} />
           <Route path="/sessions" element={<SessionsPage />} />
           <Route path="/sessions/new" element={<SessionsFormPage />} />

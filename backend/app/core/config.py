@@ -22,6 +22,10 @@ class Settings(BaseSettings):
     api_port: int = 8000
     api_host: str = "0.0.0.0"
     cors_origins: str = "http://localhost:5173"
+    ai_provider: str = "ollama"
+    ollama_base_url: str = "http://localhost:11434"
+    ollama_model: str
+    ollama_timeout_seconds: int = 30
 
     @property
     def cors_allowlist(self) -> list[str]:

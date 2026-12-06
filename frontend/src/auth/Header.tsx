@@ -48,6 +48,10 @@ const Header = ({
             <Link to="/progress" {...props} />
           )}>Progress
           </Tabs.Tab>
+          <Tabs.Tab value="/insights" renderRoot={(props) => (
+            <Link to="/insights" {...props} />
+          )}>Insights
+          </Tabs.Tab>
 
         </Tabs.List>
       </Tabs>
