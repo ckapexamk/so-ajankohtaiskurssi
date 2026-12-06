@@ -64,21 +64,15 @@ const InsightsPage: React.FC = (): React.ReactElement => {
     );
   }
 
-  if (insights.isError) {
-    return (
-      <Alert color="red" variant="filled">
-        {insights.error instanceof Error
-          ? insights.error.message
-          : "Could not load insights."}
-      </Alert>
-    );
-  }
-
   return (
     <>
       <Container fluid style={{ maxWidth: 800, margin: "0 auto" }}>
         <Title>AI-Insights</Title>
-
+        {insights.isError && (
+          <Alert role="alert">
+            {insights.error.message || "Could not load insights. Check Ollama and try again."}
+          </Alert>
+        )}
         <Paper p="md" m="md">
           <Stack>
             <form
