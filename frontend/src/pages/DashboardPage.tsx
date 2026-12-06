@@ -71,6 +71,7 @@ const DashboardPage: React.FC = (): React.ReactElement => {
         <>
             <Container fluid style={{ maxWidth: 800, margin: "0 auto" }}>
                 <Title>Dashboard</Title>
+                
                 <Group justify="space-between">
                     {recentSessions.length === 0 ? (
                         <EmptyState
@@ -83,9 +84,21 @@ const DashboardPage: React.FC = (): React.ReactElement => {
                         ></EmptyState>
                     ) : (
                         <Paper p="md" m="md">
+
                             <Title order={2} m="xs">
                                 Recent dated sessions
                             </Title>
+                            <Group p="md">
+                            <Button component={Link} to="/insights"
+                                variant="gradient"
+                                gradient={{
+                                    from: "blue",
+                                    to: "cyan",
+                                    deg: 90,
+                                }}
+                            >
+                                Generate AI-insights
+                            </Button></Group>
                             <List>
                                 {recentSessions.map((session) => (
                                     <List.Item
@@ -120,6 +133,7 @@ const DashboardPage: React.FC = (): React.ReactElement => {
                                     </List.Item>
                                 ))}
                             </List>
+                            
                             <Anchor
                                 component={Link}
                                 to="/sessions"
